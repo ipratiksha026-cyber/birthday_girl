@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday my love!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #ffcccb, #ff99cc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            animation: backgroundChange 10s infinite alternate;
+        }
+
+        @keyframes backgroundChange {
+            0% { background: #ffcccb; }
+            50% { background: #ff99cc; }
+            100% { background: #ffcccb; }
+        }
+
+        .message {
+            text-align: center;
+            color: #ff3366;
+            font-size: 2.5rem;
+            animation: fadeIn 3s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart, .balloon, .firework {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp 5s ease-in-out infinite;
+        }
+
+        .heart {
+            width: 30px;
+            height: 30px;
+            background-color: red;
+            clip-path: polygon(50% 0%, 0% 35%, 50% 100%, 100% 35%);
+        }
+
+        .balloon {
+            width: 40px;
+            height: 60px;
+            background-color: #ff3366;
+            border-radius: 50%;
+        }
+
+        .firework {
+            width: 10px;
+            height: 10px;
+            background-color: yellow;
+            border-radius: 50%;
+            box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+            <header>
+            <h1>Happy Birthday, My Love!</h1>
+        </header>
+        <section>
+            <h4>
+
+Some people arrive quietly
+and still change the way days feel.
+
+I’m grateful for your presence,
+your warmth, and the calm you bring into my life.
+Even from a distance, you make moments feel closer,
+and today feels special simply because it’s your day.
+
+I hope this year gives you reasons to smile,
+strength for your dreams,
+and moments that feel as kind as you are.
+
+💖</h4s>
+            <p2>Happy Birthday.
+I’m glad you exist. ✨
+
+</p>
+        </section>
+        <footer>
+            <p>With love,</p>
+            <p>Your [pratiksha]</p>
+        </footer>
+    </div>
+    <div class="animation"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animationContainer = document.querySelector('.animation');
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                animationContainer.appendChild(heart);
+                const size = Math.random() * 20 + 10; // Random size for heart
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${Math.random() * 100}vw`; // Random horizontal position
+                heart.style.animationDuration = `${Math.random() * 2 + 3}s`; // Random duration
+                setTimeout(() => heart.remove(), 5000); // Remove after 5 seconds
+            }
+
+            function createBalloon() {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                animationContainer.appendChild(balloon);
+                const size = Math.random() * 30 + 20; // Random size for balloon
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size}px`;
+                balloon.style.left = `${Math.random() * 100}vw`; // Random horizontal position
+                balloon.style.animationDuration = `${Math.random() * 3 + 4}s`; // Random duration
+                setTimeout(() => balloon.remove(), 7000); // Remove after 7 seconds
+            }
+
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                animationContainer.appendChild(firework);
+                const size = Math.random() * 10 + 5; // Random size for firework
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                firework.style.left = `${Math.random() * 100}vw`; // Random horizontal position
+                firework.style.animationDuration = `${Math.random() * 1 + 1}s`; // Random duration
+                setTimeout(() => firework.remove(), 2000); // Remove after 2 seconds
+            }
+
+            setInterval(createHeart, 500);
+            setInterval(createBalloon, 1000);
+            setInterval(createFirework, 700);
+        });
+    </script>
+</body>
+</html>
